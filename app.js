@@ -6,7 +6,6 @@
   "use strict";
 
   var $ = function (id) { return document.getElementById(id); };
-  var MUSIC_VOL = 0.25;
 
   // ---------------------------------------------------------------- scaling: 1rem = 16px at 1080p, fits any 16:9-ish screen
   function scale() {
@@ -123,22 +122,7 @@
   var t0 = Date.now();
   setInterval(function () { $("ctrTime").textContent = clock(Math.floor((Date.now() - t0) / 1000)); }, 1000);
 
-  // ---------------------------------------------------------------- music
-  var music = $("music"), muted = false, gameVol = 1;
-  try { muted = window.localStorage && localStorage.getItem("bool_mute") === "1"; } catch (e) { muted = false; }
-  function applyMusic() {
-    music.volume = Math.max(0, Math.min(1, MUSIC_VOL * gameVol));
-    $("mute").className = muted ? "off" : "";
-    if (muted) { music.pause(); return; }
-    var p = music.play();
-    if (p && p["catch"]) p["catch"](function () { $("mute").className = "hint"; }); // autoplay blocked: click to start
-  }
-  $("mute").onclick = function () {
-    muted = !muted;
-    try { localStorage.setItem("bool_mute", muted ? "1" : "0"); } catch (e) { /* no storage */ }
-    applyMusic();
-  };
-  applyMusic();
+  // (music removed on request 2026-12-12)
 
   // ---------------------------------------------------------------- progress (GMod calls the window.* functions below)
   var total = 0, needed = null, shown = 0, target = 3, cap = 12, status = "";
@@ -175,7 +159,7 @@
     if (gamemode && $("sMode").textContent === "-") $("sMode").textContent = gamemode;
     if (maxplayers) $("sMax").textContent = maxplayers;
     if (STATIC && maxplayers) { $("sPlayers").textContent = maxplayers; $("sLabel").textContent = "player slots"; }
-    if (typeof volume === "number" && volume >= 0) { gameVol = volume; applyMusic(); }
+    if (typeof volume === "number" && volume >= 0) { /* no music */ }
     var gs = String(steamid || "");
     if (/^7656119\d{10}$/.test(gs) && gs !== sid) { sid = gs; if (ws && ws.readyState === 1) hello(true); if (STATIC) steamLookup(); }
     setStatus("Retrieving server info");
