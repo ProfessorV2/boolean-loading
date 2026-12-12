@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boolean</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.png">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5.5l3.5 2.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="currentColor" stroke-width="2.6"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 8v8" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.8" fill="currentColor"/></symbol>
+</svg>
+<div id="bg"><div class="bgl" id="bgA"></div><div class="bgl" id="bgB"></div></div>
+<div id="shade"></div>
+<div id="grid"></div>
+
+<header id="top">
+  <div class="brand">
+    <div class="ring"><img src="logo.png" alt=""></div>
+    <div class="words">
+      <div class="logo">BOOLEAN</div>
+      <div class="sub" id="hostname">Professor's Wonder Land</div>
+    </div>
+  </div>
+  <div class="topright">
+    <div class="ctr on"><b id="ctrPlayers">-</b><i>ONLINE</i></div>
+    <div class="ctr join"><b id="ctrJoining">-</b><i>JOINING</i></div>
+    <div class="ctr time"><b id="ctrTime">0:00</b><i>LOADING</i></div>
+    <button id="mute" title="Music on / off"><svg class="ic"><use xlink:href="#i-note"></use></svg><s id="muteX"></s></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="panel card" id="card">
+    <div class="cardhead">
+      <div class="avatar" id="avatar"><span id="avatarLetter">?</span><img id="avatarImg" alt=""></div>
+      <div class="who">
+        <div class="hello" id="hello">CONNECTING</div>
+        <div class="name" id="name">Loading your stats</div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <div class="stripe"></div>
+
+    <div class="tiles" id="tiles">
+      <div class="tile t-lime"><svg class="ic"><use xlink:href="#i-clock"></use></svg><span>PLAYTIME</span><b id="vPlaytime">-</b></div>
+      <div class="tile t-green"><svg class="ic"><use xlink:href="#i-cash"></use></svg><span>WALLET</span><b id="vWallet">-</b></div>
+      <div class="tile t-magenta"><svg class="ic"><use xlink:href="#i-star"></use></svg><span>RANK</span><b id="vRank">-</b></div>
+      <div class="tile t-gang" id="tGang"><svg class="ic"><use xlink:href="#i-shield"></use></svg><span>GANG</span><b id="vGang">-</b><em id="vGangLv"></em></div>
+      <div class="tile t-gold"><svg class="ic"><use xlink:href="#i-chip"></use></svg><span>CASINO CHIPS</span><b id="vChips">-</b></div>
+      <div class="tile t-blue"><svg class="ic"><use xlink:href="#i-ticket"></use></svg><span>ARCADE TICKETS</span><b id="vTickets">-</b></div>
+      <div class="tile t-dim"><svg class="ic"><use xlink:href="#i-eye"></use></svg><span>LAST SEEN</span><b id="vLastSeen">-</b></div>
+      <div class="tile t-dim"><svg class="ic"><use xlink:href="#i-cal"></use></svg><span>MEMBER SINCE</span><b id="vSince">-</b></div>
+    </div>
+
+    <div class="welcome" id="welcome">
+      <h2>WELCOME TO <span>BOOLEAN</span></h2>
+      <p id="welcomeText">First time here? You start with a wallet, a job and the whole city. Here is where to begin:</p>
+      <ul>
+        <li><b>F4</b> pick a job and buy what you need</li>
+        <li><b>C</b> opens your bag, gear and quick slots</li>
+        <li><b>TAB</b> shows who is online, <b>!gang</b> starts a crew</li>
+        <li>Casino, arcade, raceway and the theme park are all in town</li>
+      </ul>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel server">
+      <div class="phead">SERVER <span class="live"><s></s>LIVE</span></div>
+      <div class="pbig"><b id="sPlayers">-</b><em>/ <span id="sMax">-</span></em><i id="sLabel">players online</i></div>
+      <div class="pbar"><div id="sBar"></div></div>
+      <div class="kv"><span>MAP</span><b id="sMap">-</b></div>
+      <div class="kv"><span>GAMEMODE</span><b id="sMode">-</b></div>
+      <div class="kv" id="kvUptime"><span>UPTIME</span><b id="sUptime">-</b></div>
+    </section>
+    <section class="panel tips">
+      <div class="phead">TIP <span class="dots" id="tipDots"></span></div>
+      <div class="tip" id="tip"></div>
+    </section>
+  </aside>
+</main>
+
+<footer id="foot">
+  <div class="frow">
+    <div class="status"><s class="spin"></s><span id="status">Connecting to server</span></div>
+    <div class="pct"><b id="pct">0</b><i>%</i></div>
+  </div>
+  <div class="bar"><div class="fill" id="fill"><div class="glint"></div></div></div>
+  <div class="frow small">
+    <div class="file" id="file">&nbsp;</div>
+    <div class="files" id="files">&nbsp;</div>
+  </div>
+</footer>
+
+<audio id="music" loop preload="auto">
+  <source src="music.ogg" type="audio/ogg">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<script src="app.js"></script>
+</body>
+</html>
