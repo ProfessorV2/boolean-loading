@@ -91,7 +91,7 @@
 
   // ---------------------------------------------------------------- tips
   var TIPS = [
-    "Press <b>F4</b> to pick a job, buy gear and see what every job pays.",
+    "Press <b>F4</b> to open the shop, your gang and our Discord.",
     "Hold <b>C</b> for your bag: drag gear into quick slots <b>3-6</b> and use them on the move.",
     "Swap cash for <b>chips</b> at the casino cashier. Chips are saved, even if you die.",
     "Arcade <b>tickets</b> you win are lost on death until you bank them at the ticket machine.",
@@ -99,7 +99,7 @@
     "Wanted players can't join the raceway or the theme park rides. Lay low first.",
     "Banks, the casino vault and shops can be robbed. Police get a pin when the alarm goes off.",
     "Die and you drop a <b>loot bag</b> with your cash and gear. Go back for it fast.",
-    "Press <b>TAB</b> to see who is online, their jobs and gangs.",
+    "Press <b>TAB</b> to see who is online and mute players.",
     "Kart races at the <b>Raceway</b>: rent a kart or race the clock for the lap record."
   ];
   var tipI = Math.floor(Math.random() * TIPS.length);
@@ -117,6 +117,12 @@
   }
   showTip();
   setInterval(showTip, 7500);
+
+  // ---------------------------------------------------------------- Discord (a loading screen can't open links: the address is only shown)
+  // the same address as in the game: bool-discord sh_config.lua, Link.Invite. "" hides the box
+  var DISCORD = "discord.gg/yvmtjQUVse";
+  if (DISCORD) $("discordUrl").textContent = DISCORD;
+  else $("discord").style.display = "none";
 
   // ---------------------------------------------------------------- loading time
   var t0 = Date.now();
@@ -200,7 +206,7 @@
       setState("guest");
       $("hello").textContent = "HEY THERE";
       $("name").textContent = name || "Welcome to Boolean";
-      $("welcomeText").textContent = "Grab a job, make some money and find your crew. A few keys to get you started:";
+      $("welcomeText").textContent = "Make some money and find your crew. A few keys to get you started:";
       return;
     }
     if (d.state === "new") {
